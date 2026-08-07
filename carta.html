@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Nicolle 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,600;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fdfaff;
+    --pink-soft:#fbeaf0;
+    --lav-soft:#f3e6f7;
+    --pink:#f2b8cc;
+    --pink-deep:#d97ba3;
+    --lav:#c9b3e0;
+    --ink:#4a3b45;
+    --ink-soft:#8a7580;
+    --ink-faint:#b7a4ae;
+    --white:#ffffff;
+    --shadow:rgba(120,80,100,0.22);
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    font-family:'Quicksand', sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+
+  @keyframes floaty{ 0%,100%{ transform:translateY(0px); } 50%{ transform:translateY(-14px); } }
+  @keyframes floaty2{ 0%,100%{ transform:translateY(0px); } 50%{ transform:translateY(12px); } }
+  @keyframes pulseHeart{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.15); } }
+  @keyframes bounce{ 0%,100%{ transform:translateY(0); opacity:0.7; } 50%{ transform:translateY(8px); opacity:1; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:64px 24px;
+    background:linear-gradient(160deg, var(--pink-soft) 0%, var(--bg) 45%, var(--lav-soft) 100%);
+    overflow:hidden;
+  }
+
+  .blob{ position:absolute; border-radius:50%; filter:blur(2px); }
+  .blob-1{ top:8%; left:8%; width:120px; height:120px; background:var(--pink); opacity:0.35; animation:floaty 7s ease-in-out infinite; }
+  .blob-2{ bottom:12%; right:10%; width:160px; height:160px; background:var(--lav); opacity:0.35; animation:floaty2 8s ease-in-out infinite; }
+  .blob-3{ top:20%; right:16%; width:60px; height:60px; background:#ffe9d9; opacity:0.4; animation:floaty 6s ease-in-out infinite; }
+
+  .hero-photo{
+    position:relative;
+    width:180px; height:180px;
+    border-radius:50%;
+    border:6px solid var(--white);
+    box-shadow:0 20px 40px -12px var(--shadow);
+    margin-bottom:32px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(160deg, var(--pink-soft), var(--lav-soft));
+    font-size:56px;
+    opacity:0;
+    transform:scale(0.85);
+    animation:heroIn 1s cubic-bezier(.22,1,.36,1) 0.15s forwards;
+  }
+
+  @keyframes heroIn{ to{ opacity:1; transform:scale(1); } }
+
+  .eyebrow{
+    font-size:15px; letter-spacing:0.3em; text-transform:uppercase; color:var(--ink-soft);
+    margin-bottom:18px;
+    opacity:0;
+    animation:heroIn 0.9s cubic-bezier(.22,1,.36,1) 0.4s forwards;
+  }
+
+  h1.title{
+    font-family:'Playfair Display', serif; font-style:italic; font-weight:600;
+    font-size:clamp(40px,7vw,84px); margin:0; line-height:1.05;
+    opacity:0;
+    animation:heroIn 1s cubic-bezier(.22,1,.36,1) 0.55s forwards;
+  }
+
+  .subtitle{
+    font-family:'Playfair Display', serif; font-size:20px; color:var(--ink-soft); margin:14px 0 0;
+    opacity:0;
+    animation:heroIn 1s cubic-bezier(.22,1,.36,1) 0.75s forwards;
+  }
+
+  .date-pill{
+    margin-top:44px; padding:10px 26px; border-radius:999px; background:var(--white);
+    box-shadow:0 8px 24px -8px var(--shadow);
+    opacity:0;
+    animation:heroIn 1s cubic-bezier(.22,1,.36,1) 0.95s forwards;
+  }
+  .date-pill span{ font-size:16px; font-weight:600; color:var(--ink-soft); }
+
+  .scroll-hint{
+    position:absolute; bottom:28px; font-size:13px; color:var(--ink-faint); letter-spacing:0.1em;
+    animation:bounce 2s ease-in-out infinite;
+  }
+
+  /* ---------- CARTA ---------- */
+  .carta{
+    max-width:680px; margin:0 auto; padding:140px 28px 160px;
+  }
+
+  .carta-head{ text-align:center; margin-bottom:64px; }
+  .carta-head .eyebrow{ animation:none; opacity:1; }
+  .divider{
+    width:56px; height:2px; background:var(--pink); margin:16px auto 0; border-radius:2px;
+    transform:scaleX(0); transition:transform 0.8s cubic-bezier(.22,1,.36,1);
+  }
+  .divider.in-view{ transform:scaleX(1); }
+
+  .carta-body{
+    position:relative;
+    display:flex;
+    gap:28px;
+  }
+
+  .progress-track{
+    flex:0 0 auto;
+    width:3px;
+    background:rgba(242,184,204,0.3);
+    border-radius:3px;
+    position:relative;
+    margin-top:6px;
+  }
+  .progress-fill{
+    position:absolute; top:0; left:0; width:100%;
+    background:linear-gradient(var(--pink), var(--pink-deep));
+    border-radius:3px;
+    height:0%;
+    transition:height 0.2s linear;
+  }
+
+  .carta-text{ font-family:'Cormorant Garamond', serif; font-size:24px; line-height:1.85; flex:1; }
+
+  .p-reveal{
+    margin:0 0 32px;
+    opacity:0;
+    transform:translateY(28px);
+    filter:blur(4px);
+    transition:opacity 0.9s cubic-bezier(.22,1,.36,1), transform 0.9s cubic-bezier(.22,1,.36,1), filter 0.9s cubic-bezier(.22,1,.36,1);
+  }
+  .p-reveal.in-view{ opacity:1; transform:translateY(0); filter:blur(0); }
+
+  .p-reveal em{ font-style:italic; font-weight:600; color:var(--pink-deep); }
+
+  .signature{ margin:0; }
+
+  /* ---------- GALERIA ---------- */
+  .galeria{
+    max-width:760px; margin:0 auto; padding:100px 28px 140px;
+  }
+  .galeria-head{ text-align:center; margin-bottom:52px; }
+  .galeria-head h2{
+    font-family:'Playfair Display', serif; font-style:italic; font-weight:600; font-size:36px; margin:14px 0 0;
+  }
+
+  .img-card{
+    border-radius:20px; overflow:hidden; box-shadow:0 20px 40px -18px var(--shadow);
+    background:linear-gradient(160deg, var(--pink-soft), var(--lav-soft));
+  }
+  .img-card img{
+    display:block; width:100%; height:100%; object-fit:cover;
+  }
+
+  /* spiral ("caracol") gallery */
+  .galeria-caracol{
+    position:relative;
+    width:100%;
+  }
+  .caracol-path{
+    position:absolute; top:0; left:0; width:100%; height:100%;
+    pointer-events:none;
+    z-index:0;
+    overflow:visible;
+  }
+  .spiral-item{
+    position:absolute;
+    z-index:1;
+  }
+  .spiral-card{
+    width:100%; height:100%;
+    opacity:0;
+    transform:rotate(var(--tilt,0deg)) scale(0.7) translateY(30px);
+    transition:opacity 0.9s cubic-bezier(.22,1,.36,1), transform 0.9s cubic-bezier(.22,1,.36,1);
+  }
+  .spiral-card.in-view{
+    opacity:1;
+    transform:rotate(var(--tilt,0deg)) scale(1) translateY(0);
+  }
+
+  /* ---------- CIERRE ---------- */
+  .cierre{
+    text-align:center; padding:140px 28px 120px; background:var(--bg);
+  }
+  .cierre-heart{
+    font-size:34px; margin-bottom:20px;
+    opacity:0; transform:scale(0.6);
+    transition:opacity 0.8s cubic-bezier(.22,1,.36,1), transform 0.8s cubic-bezier(.22,1,.36,1);
+  }
+  .cierre-heart.in-view{ opacity:1; transform:scale(1); animation:pulseHeart 1.8s ease-in-out 0.8s infinite; }
+
+  .cierre-msg{
+    font-family:'Playfair Display', serif; font-style:italic; font-size:26px; max-width:480px; margin:0 auto 24px; line-height:1.6;
+    opacity:0; transform:translateY(20px);
+    transition:opacity 0.9s cubic-bezier(.22,1,.36,1) 0.15s, transform 0.9s cubic-bezier(.22,1,.36,1) 0.15s;
+  }
+  .cierre-msg.in-view{ opacity:1; transform:translateY(0); }
+
+  .cierre-sign{
+    font-size:16px; color:var(--ink-soft);
+    opacity:0; transform:translateY(20px);
+    transition:opacity 0.9s cubic-bezier(.22,1,.36,1) 0.35s, transform 0.9s cubic-bezier(.22,1,.36,1) 0.35s;
+  }
+  .cierre-sign.in-view{ opacity:1; transform:translateY(0); }
+
+  .cierre-divider{
+    width:40px; height:2px; background:var(--pink); margin:32px auto 0; border-radius:2px; opacity:0;
+    transition:opacity 0.9s cubic-bezier(.22,1,.36,1) 0.5s;
+  }
+  .cierre-divider.in-view{ opacity:0.6; }
+
+  @media (max-width:520px){
+    .carta-text{ font-size:21px; }
+    .carta-body{ gap:16px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="hero-photo">💗</div>
+
+    <div class="eyebrow">Para mi batatita</div>
+    <h1 class="title">Nicolle</h1>
+    <div class="subtitle">de tu morita, Yhaimar</div>
+
+    <div class="date-pill"><span>12 de noviembre, 2024 — el día que empezamos</span></div>
+
+    <div class="scroll-hint">desliza para leer tu carta ↓</div>
+  </div>
+
+  <!-- CARTA -->
+  <div class="carta">
+    <div class="carta-head">
+      <div class="eyebrow">Una carta para ti</div>
+      <div class="divider" data-reveal></div>
+    </div>
+
+    <div class="carta-body">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="carta-text">
+        <p class="p-reveal" data-reveal>Mi batatita,</p>
+        <p class="p-reveal" data-reveal>Nos conocíamos desde hace años, pero fue apenas en 2024 cuando el destino decidió que valía la pena que volviéramos a encontrarnos. Retomamos esa amistad sin saber que se convertiría en lo más bonito que tengo.</p>
+        <p class="p-reveal" data-reveal>El 12 de noviembre de 2024 dejamos de ser solo amigas para convertirnos en noviecitas, y desde ese día cada cosa pequeña contigo se volvió mi favorita: tus mensajes, tus risas, la forma en que me haces sentir en casa aunque estemos lejos.</p>
+        <p class="p-reveal" data-reveal>Ya estamos por cumplir <em>un año y nueve meses</em> juntas, y sigo eligiéndote todos los días, te amo. Gracias por quedarte, por reírte de mis tonterías y por ser mi batatita favorita del universo.</p>
+        <p class="p-reveal signature" data-reveal>Con todo mi amor,<br>tu morita, Yhaimar.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALERIA -->
+  <div class="galeria">
+    <div class="galeria-head">
+      <div class="eyebrow">Un poquito de dulzura</div>
+      <h2>Para acompañar tu carta</h2>
+    </div>
+    <div class="galeria-caracol" id="caracol">
+      <svg class="caracol-path" id="caracolPath"></svg>
+    </div>
+  </div>
+
+  <!-- CIERRE -->
+  <div class="cierre">
+    <div class="cierre-heart" data-reveal>💌</div>
+    <div class="cierre-msg" data-reveal>Gracias por ser mi batatita. Aquí sigo, eligiéndote.</div>
+    <div class="cierre-sign" data-reveal>Tu morita, Yhaimar 💌</div>
+    <div class="cierre-divider" data-reveal></div>
+  </div>
+
+<script>
+  // Reveal-on-scroll for individual elements
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // slight stagger for elements entering together
+        setTimeout(() => entry.target.classList.add('in-view'), i * 60);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.35, rootMargin: '0px 0px -8% 0px' });
+
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // Reading progress line that fills as the letter paragraphs are revealed
+  const cartaBody = document.querySelector('.carta-body');
+  const progressFill = document.getElementById('progressFill');
+
+  function updateProgress() {
+    const rect = cartaBody.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const total = rect.height;
+    const start = vh * 0.8; // when top of letter reaches this point, progress starts
+    const traveled = start - rect.top;
+    const pct = Math.min(100, Math.max(0, (traveled / total) * 100));
+    progressFill.style.height = pct + '%';
+  }
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  // ---------- GALERIA EN ESPIRAL (caracol) ----------
+  // Reemplaza estas URLs por las tuyas cuando las tengas listas.
+  const galeriaImages = [
+    'https://i.pinimg.com/736x/a5/11/41/a51141c9e0064b0749004d04f289c64d.jpg',
+    'https://i.pinimg.com/736x/32/10/9e/32109edb7f94117b9fd586adf980f49d.jpg',
+    'https://i.pinimg.com/736x/2a/84/24/2a8424d9afc9b6031d6f183f3d8a3e08.jpg',
+    'https://i.pinimg.com/736x/47/f4/33/47f4332432ed0d21c43e5e4e0f1061d5.jpg',
+    'https://i.pinimg.com/736x/1f/5b/51/1f5b510c8b5568f41c92e45a4d88f089.jpg',
+    'https://i.pinimg.com/736x/2d/3f/56/2d3f5627a5973ff68f6ad7c81a2bef8f.jpg',
+  ];
+
+  function catmullRom2bezier(points) {
+    let d = `M${points[0].x},${points[0].y}`;
+    for (let i = 0; i < points.length - 1; i++) {
+      const p0 = points[i === 0 ? i : i - 1];
+      const p1 = points[i];
+      const p2 = points[i + 1];
+      const p3 = points[i + 2 < points.length ? i + 2 : i + 1];
+      const cp1x = p1.x + (p2.x - p0.x) / 6;
+      const cp1y = p1.y + (p2.y - p0.y) / 6;
+      const cp2x = p2.x - (p3.x - p1.x) / 6;
+      const cp2y = p2.y - (p3.y - p1.y) / 6;
+      d += ` C${cp1x},${cp1y} ${cp2x},${cp2y} ${p2.x},${p2.y}`;
+    }
+    return d;
+  }
+
+  function buildCaracol() {
+    const container = document.getElementById('caracol');
+    const svg = document.getElementById('caracolPath');
+    container.innerHTML = '';
+    container.appendChild(svg);
+
+    const n = galeriaImages.length;
+    const containerWidth = container.clientWidth;
+    const isSmall = window.innerWidth < 560;
+    const itemSize = isSmall ? 150 : 220;
+    const centerX = containerWidth / 2;
+    const angleStep = (137.5 * Math.PI) / 180; // ángulo áureo: evita que se repitan del mismo lado
+    const radiusStep = itemSize * 0.5;
+    const maxRadius = Math.max(centerX - itemSize / 2 - 12, itemSize * 0.4);
+    const vStep = Math.max(window.innerHeight * 0.55, 320);
+
+    const points = [];
+
+    galeriaImages.forEach((url, i) => {
+      const angle = i * angleStep;
+      const radius = Math.min(30 + i * radiusStep, maxRadius);
+      let x = centerX + radius * Math.cos(angle) - itemSize / 2;
+      x = Math.min(Math.max(x, 8), containerWidth - itemSize - 8);
+      const y = i * vStep;
+
+      points.push({ x: x + itemSize / 2, y: y + itemSize / 2 });
+
+      const wrap = document.createElement('div');
+      wrap.className = 'spiral-item';
+      wrap.style.left = x + 'px';
+      wrap.style.top = y + 'px';
+      wrap.style.width = itemSize + 'px';
+      wrap.style.height = itemSize + 'px';
+      wrap.style.setProperty('--tilt', ((i % 2 === 0 ? -1 : 1) * (4 + (i % 3) * 2)) + 'deg');
+
+      const card = document.createElement('div');
+      card.className = 'img-card spiral-card';
+      card.setAttribute('data-reveal', '');
+
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = 'Imagen decorativa';
+      img.loading = 'lazy';
+
+      card.appendChild(img);
+      wrap.appendChild(card);
+      container.appendChild(wrap);
+    });
+
+    const totalHeight = (n - 1) * vStep + itemSize + 60;
+    container.style.height = totalHeight + 'px';
+
+    if (points.length > 1) {
+      svg.setAttribute('viewBox', `0 0 ${containerWidth} ${totalHeight}`);
+      svg.innerHTML =
+        '<defs><linearGradient id="caracolGrad" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#f2b8cc"/><stop offset="1" stop-color="#c9b3e0"/>' +
+        '</linearGradient></defs>' +
+        `<path id="caracolLine" d="${catmullRom2bezier(points)}" fill="none" stroke="url(#caracolGrad)" ` +
+        'stroke-width="3" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1" opacity="0.55"/>';
+    }
+
+    document.querySelectorAll('#caracol [data-reveal]').forEach(el => revealObserver.observe(el));
+
+    const pathEl = document.getElementById('caracolLine');
+    function updateCaracolPath() {
+      if (!pathEl) return;
+      const rect = container.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const traveled = vh * 0.75 - rect.top;
+      const pct = Math.min(1, Math.max(0, traveled / rect.height));
+      pathEl.style.strokeDashoffset = String(1 - pct);
+    }
+    window.addEventListener('scroll', updateCaracolPath, { passive: true });
+    updateCaracolPath();
+  }
+
+  buildCaracol();
+  let caracolResizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(caracolResizeTimer);
+    caracolResizeTimer = setTimeout(buildCaracol, 250);
+  });
+</script>
+
+</body>
+</html>
